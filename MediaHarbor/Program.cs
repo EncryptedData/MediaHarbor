@@ -1,3 +1,5 @@
+using Autofac;
+using Autofac.Extensions.DependencyInjection;
 using Serilog;
 using Serilog.Events;
 
@@ -16,6 +18,7 @@ public class Program
         try
         {
             var builder = WebApplication.CreateBuilder(args);
+            ConfigureHost(builder.Host);
             ConfigureServices(builder.Services, builder.Configuration);
 
             var app = builder.Build();
@@ -31,6 +34,13 @@ public class Program
         {
             await Log.CloseAndFlushAsync();
         }
+    }
+
+    private static void ConfigureHost(IHostBuilder host)
+    {
+        host.UseServiceProviderFactory(new AutofacServiceProviderFactory());
+
+        host.ConfigureContainer<ContainerBuilder>(cb => cb.RegisterModule<MediaHarborModule>());
     }
 
     private static void ConfigureServices(IServiceCollection services, IConfiguration configuration)
