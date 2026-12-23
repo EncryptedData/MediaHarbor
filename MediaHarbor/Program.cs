@@ -15,10 +15,12 @@ public class Program
 
     private static void ConfigureServices(IServiceCollection services, IConfiguration configuration)
     {
+        services.AddControllers();
     }
 
     private static void ConfigureApplication(WebApplication app)
     {
-        app.MapGet("/", () => "Hello World!");
+        app.MapControllers();
+        app.UseRouting();
     }
 }

@@ -6,4 +6,8 @@
         <ImplicitUsings>enable</ImplicitUsings>
     </PropertyGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\MediaHarbor.Controllers.ApiV1\MediaHarbor.Controllers.ApiV1.csproj" />
+    </ItemGroup>
+
 </Project>
