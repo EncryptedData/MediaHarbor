@@ -41,7 +41,8 @@ public class Program
             .Enrich.FromLogContext()
             .WriteTo.Console());
         
-        services.AddControllers();
+        services.AddControllers()
+            .AddNewtonsoftJson();
     }
 
     private static void ConfigureApplication(WebApplication app)
