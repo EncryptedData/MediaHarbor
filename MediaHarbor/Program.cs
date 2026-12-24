@@ -1,5 +1,6 @@
 using Autofac;
 using Autofac.Extensions.DependencyInjection;
+using MediaHarbor.Models.Persistence.Context;
 using MediaHarbor.Models.Persistence.Extensions;
 using Serilog;
 using Serilog.Events;
@@ -60,6 +61,12 @@ public class Program
 
     private static void ConfigureApplication(WebApplication app)
     {
+        app.UseAuthentication();
+        app.UseAuthorization();
+
+        app.MapGroup("/api/v1/auth")
+            .MapIdentityApi<HarborUser>();
+        
         app.UseSerilogRequestLogging();
         
         app.MapControllers();

@@ -1,5 +1,6 @@
 using MediaHarbor.Models.Persistence.Config;
 using MediaHarbor.Models.Persistence.Context;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -15,6 +16,10 @@ public static class PersistenceServiceCollectionInterfaceExtensions
 
             MediaHarborDbContextConfigurator.ConfigureDbContext(builder, config.GetConnectionString("Database"));
         });
+
+        services.AddIdentity<HarborUser, IdentityRole<Guid>>()
+            .AddEntityFrameworkStores<MediaHarborDbContext>()
+            .AddDefaultTokenProviders();
         
         return services;
     }
