@@ -1,5 +1,6 @@
 using Autofac;
 using MediaHarbor.Models.Persistence.Config;
+using MediaHarbor.Models.Persistence.Repositories;
 
 namespace MediaHarbor.Models.Persistence;
 
@@ -10,6 +11,10 @@ public class PersistenceModelsModule : Module
         builder.RegisterType<NullHarborUserEmailSender>()
             .AsImplementedInterfaces()
             .SingleInstance();
+
+        builder.RegisterType<UnitOfWork>()
+            .AsImplementedInterfaces()
+            .InstancePerRequest();
         
         base.Load(builder);
     }
