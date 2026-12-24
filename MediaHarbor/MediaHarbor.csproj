@@ -8,6 +8,7 @@
 
     <ItemGroup>
       <ProjectReference Include="..\MediaHarbor.Controllers.ApiV1\MediaHarbor.Controllers.ApiV1.csproj" />
+      <ProjectReference Include="..\MediaHarbor.Models.Persistence\MediaHarbor.Models.Persistence.csproj" />
     </ItemGroup>
 
     <ItemGroup>

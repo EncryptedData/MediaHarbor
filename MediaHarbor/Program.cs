@@ -1,5 +1,6 @@
 using Autofac;
 using Autofac.Extensions.DependencyInjection;
+using MediaHarbor.Models.Persistence.Extensions;
 using Serilog;
 using Serilog.Events;
 
@@ -53,6 +54,8 @@ public class Program
         
         services.AddControllers()
             .AddNewtonsoftJson();
+
+        services.AddMediaHarborDatabaseServices();
     }
 
     private static void ConfigureApplication(WebApplication app)
